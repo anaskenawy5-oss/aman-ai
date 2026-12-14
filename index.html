@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمان AI — افحص الرسائل والروابط المشبوهة</title>
+<meta name="description" content="أمان AI: فحص الرسائل والروابط المشبوهة، فحص سريع بقواعد محلية داخل متصفحك دون إنترنت، وتعلّم اكتشاف الاحتيال.">
+<meta name="theme-color" content="#04070d">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="أمان AI — خليك آمن في العالم الرقمي">
+<meta property="og:description" content="افحص الرسائل والروابط المشبوهة، وخد خطوتك الجاية بثقة ووعي.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23070d18'/%3E%3Cpath d='M12 4l6 2.4v5.1c0 3.7-2.4 6.6-6 8-3.6-1.4-6-4.3-6-8V6.4L12 4z' fill='none' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Cpath d='M9.2 12l2 2 3.6-3.8' fill='none' stroke='%2338bdf8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="أمان AI — الصفحة الرئيسية">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.6l7.4 2.9v6.2c0 4.5-3 8-7.4 9.7C7.6 19.7 4.6 16.2 4.6 11.7V5.5L12 2.6z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8.6 11.8l2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">أمان <span class="brand-ai">AI</span></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="#analyzer" class="nav-link is-active">فحص الرسائل</a>
+      <a href="#learn" class="nav-link">تعلّم</a>
+      <a href="#tips" class="nav-link">نصائح الأمان</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l7.4 2.9v6.2c0 4.5-3 8-7.4 9.7C7.6 19.7 4.6 16.2 4.6 11.7V5.5L12 2.6z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.6 11.8l2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>وعي أكثر. مخاطر أقل.</span>
+      </p>
+      <h1 class="hero-title">خليك <span class="grad">آمن</span> في العالم الرقمي</h1>
+      <p class="hero-sub">مش كل رسالة تستاهل ثقتك. افحص الرسائل والروابط المشبوهة، وخذ خطوتك الجاية بثقة ووعي.</p>
+    </div>
+  </section>
+
+  <section class="analyzer" id="analyzer">
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="نوع الفحص">
+        <button class="tab is-active" role="tab" id="tab-msg" aria-selected="true" aria-controls="panel-msg" data-tab="msg">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-4 2 1.2-3.6A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>فحص رسالة</span>
+        </button>
+        <button class="tab" role="tab" id="tab-link" aria-selected="false" aria-controls="panel-link" data-tab="link" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.6a4.2 4.2 0 0 0 6 0l2.3-2.3a4.2 4.2 0 0 0-6-6l-1.1 1.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 10.4a4.2 4.2 0 0 0-6 0l-2.3 2.3a4.2 4.2 0 0 0 6 6l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>فحص رابط</span>
+        </button>
+        <button class="tab" role="tab" id="tab-priv" aria-selected="false" aria-controls="panel-priv" data-tab="priv" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="10.4" width="14.8" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>خصوصيتك أولًا</span>
+        </button>
+      </div>
+
+      <!-- ============ MESSAGE PANEL ============ -->
+      <div class="panel is-active" id="panel-msg" role="tabpanel" aria-labelledby="tab-msg" data-kind="msg">
+        <h2 class="panel-title">وصلتك رسالة مشبوهة؟</h2>
+        <p class="panel-sub">ضع نص الرسالة هنا للتحقق من مؤشرات الاحتيال والمخاطر المحتملة.</p>
+
+        <textarea id="msg-input" class="field" maxlength="5000" placeholder="انسخ الرسالة هنا... رسالة واتساب، SMS، أو بريد إلكتروني" aria-label="نص الرسالة"></textarea>
+
+        <div class="meta-row">
+          <p class="hint">لا تُدخل كلمات مرور أو بيانات شخصية حساسة</p>
+          <div class="counter-wrap">
+            <button class="icon-btn" id="msg-clear" type="button" title="مسح النص" aria-label="مسح النص" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9.5 7V5.4A1.4 1.4 0 0 1 10.9 4h2.2a1.4 1.4 0 0 1 1.4 1.4V7M6.6 7l.9 12.1A1.9 1.9 0 0 0 9.4 21h5.2a1.9 1.9 0 0 0 1.9-1.9L17.4 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="counter" id="msg-counter">0 / 5,000</span>
+          </div>
+        </div>
+
+        <label class="switch-row" for="msg-deep">
+          <span class="switch-text">التحقيق المتقدم — أساليب نفسية، الجهة المدّعاة، البيانات المستهدفة (أبطأ قليلًا)</span>
+          <span class="switch">
+            <input type="checkbox" id="msg-deep">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <button class="btn btn-primary" id="msg-ai" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.5 4.2 4.2 1.5-4.2 1.5L12 15l-1.5-4.3L6.3 9.2l4.2-1.5L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8L18 15z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span>حلّل الرسالة بالذكاء الاصطناعي</span>
+        </button>
+        <button class="btn btn-secondary" id="msg-local" type="button">
+          <span>فحص سريع بالقواعد المحلية (دون إنترنت)</span>
+        </button>
+
+        <div class="results" id="msg-results" aria-live="polite"></div>
+
+        <div class="examples">
+          <span class="examples-label">جرّب مثالًا:</span>
+          <div class="chips">
+            <button class="chip" type="button" data-example="bank">رسالة بنكية مشبوهة</button>
+            <button class="chip" type="button" data-example="prize">جائزة وهمية</button>
+            <button class="chip" type="button" data-example="shipment">شحنة متأخرة</button>
+            <button class="chip" type="button" data-example="normal">رسالة عادية</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ LINK PANEL ============ -->
+      <div class="panel" id="panel-link" role="tabpanel" aria-labelledby="tab-link" data-kind="link" hidden>
+        <h2 class="panel-title">عندك شك في رابط؟</h2>
+        <p class="panel-sub">ضع الرابط الذي تريد التحقق منه، دون فتحه أو إدخال بياناتك عليه.</p>
+
+        <textarea id="link-input" class="field field-link" maxlength="5000" dir="ltr" placeholder="https://example.com" aria-label="الرابط"></textarea>
+
+        <div class="meta-row">
+          <p class="hint">لا تُدخل روابط تحتوي على بيانات شخصية</p>
+          <div class="counter-wrap">
+            <button class="icon-btn" id="link-clear" type="button" title="مسح النص" aria-label="مسح النص" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9.5 7V5.4A1.4 1.4 0 0 1 10.9 4h2.2a1.4 1.4 0 0 1 1.4 1.4V7M6.6 7l.9 12.1A1.9 1.9 0 0 0 9.4 21h5.2a1.9 1.9 0 0 0 1.9-1.9L17.4 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="counter" id="link-counter">0 / 5,000</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="link-ai" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.5 4.2 4.2 1.5-4.2 1.5L12 15l-1.5-4.3L6.3 9.2l4.2-1.5L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8L18 15z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span>افحص الرابط بالذكاء الاصطناعي</span>
+        </button>
+        <button class="btn btn-secondary" id="link-local" type="button">
+          <span>فحص سريع بالقواعد المحلية (دون إنترنت)</span>
+        </button>
+
+        <div class="results" id="link-results" aria-live="polite"></div>
+
+        <div class="examples">
+          <span class="examples-label">جرّب مثالًا:</span>
+          <div class="chips">
+            <button class="chip" type="button" data-example="link-demo">رابط تجريبي</button>
+            <button class="chip" type="button" data-example="link-typo">تهجئة مموهة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ PRIVACY PANEL ============ -->
+      <div class="panel" id="panel-priv" role="tabpanel" aria-labelledby="tab-priv" data-kind="priv" hidden>
+        <h2 class="panel-title">خصوصيتك أولًا</h2>
+        <p class="panel-sub">الموقع يعمل داخل متصفحك بالكامل. لا يوجد خادم تابع لنا، ولا يُرسل أي نص تلقائيًا إلى أي جهة.</p>
+
+        <ul class="privacy-list">
+          <li>الفحص السريع يتم بقواعد محلية داخل متصفحك، ولا يخرج النص من جهازك.</li>
+          <li>التحليل بالذكاء الاصطناعي لا يعمل إلا إذا أضفت مفتاح API الخاص بك، وساعتها يُرسل النص إلى المزوّد الذي تختاره أنت وحدك.</li>
+          <li>لا نحفظ نصوص الرسائل أو الروابط. سجل التحليلات يحفظ التاريخ ومستوى الخطورة فقط، وبموافقتك.</li>
+          <li>تقدر تمسح كل البيانات المحفوظة على الجهاز في أي وقت من هنا.</li>
+        </ul>
+
+        <details class="settings" id="ai-settings">
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 14a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10a2 2 0 1 1 0 4z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            <span>إعداد التحليل بالذكاء الاصطناعي (اختياري)</span>
+          </summary>
+          <div class="settings-body">
+            <p class="settings-note">هذا الموقع ثابت بدون خادم، لذلك لا يحتوي على مفتاح جاهز ولا يمكنه تحليل رسائلك بالذكاء الاصطناعي من تلقاء نفسه. أضف مفتاحك هنا لتشغيل التحليل الحقيقي عبر مزوّد تختاره.</p>
+            <label class="field-label" for="ai-endpoint">عنوان الـ API (OpenAI-compatible)</label>
+            <input class="field-input" id="ai-endpoint" type="url" dir="ltr" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off">
+            <label class="field-label" for="ai-model">اسم الموديل</label>
+            <input class="field-input" id="ai-model" type="text" dir="ltr" placeholder="gpt-4o-mini" autocomplete="off">
+            <label class="field-label" for="ai-key">مفتاح API</label>
+            <input class="field-input" id="ai-key" type="password" dir="ltr" placeholder="sk-..." autocomplete="off">
+            <div class="settings-actions">
+              <button class="btn btn-primary btn-sm" id="ai-save" type="button">حفظ الإعدادات</button>
+              <button class="btn btn-ghost btn-sm" id="ai-forget" type="button">حذف المفتاح</button>
+            </div>
+            <p class="settings-warn">المفتاح يُحفظ في ذاكرة هذا المتصفح فقط (localStorage) ويُرسل إلى العنوان الذي تكتبه أعلاه. لو هتنشر الموقع للناس، استخدم خادمًا وسيطًا (proxy) يحتفظ بالمفتاح بدلًا من المتصفح.</p>
+            <p class="settings-status" id="ai-status" role="status"></p>
+          </div>
+        </details>
+
+        <div class="privacy-actions">
+          <button class="btn btn-ghost" id="wipe" type="button">مسح كل البيانات المحفوظة على هذا الجهاز</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="card-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 10.6v5.2M12 7.9v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>الفحص إرشادي ولا يغني عن التحقق من المصدر الرسمي.</span>
+    </p>
+  </section>
+
+  <section class="features" id="tips">
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.6A1.6 1.6 0 0 1 5.6 4H9M15 4h3.4A1.6 1.6 0 0 1 20 5.6V9M20 15v3.4a1.6 1.6 0 0 1-1.6 1.6H15M9 20H5.6A1.6 1.6 0 0 1 4 18.4V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-body">
+        <h3>انتباه للتفاصيل</h3>
+        <p>الروابط الغريبة وطلبات البيانات العاجلة قد تكون علامات على محاولة احتيال.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4c2.6 1.7 3.4 4 3.1 6.2 1.4.7 2.3 1.9 2.3 3.4 0 2.9-2.4 5.2-5.4 5.2S6.6 16 6.6 13c0-1.6.9-2.9 2.3-3.6-.4-2.4.4-4.4 3.1-6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.6 13.2c0-1.6 1.1-2.7 2.4-2.7s2.4 1.1 2.4 2.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-body">
+        <h3>خصوصيتك مش اختيار</h3>
+        <p>احتفظ ببياناتك الحساسة لنفسك. لا تشارك كلمة المرور أو رمز التحقق.</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.2 2.9v6c0 4.4-2.9 7.9-7.2 9.5-4.3-1.6-7.2-5.1-7.2-9.5v-6L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.8 11.8l2.3 2.3 4.3-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="feature-body">
+        <h3>قرارك يبدأ بالوعي</h3>
+        <p>اتأكد من المصدر قبل ما تضغط، وحافظ على أمانك في كل خطوة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="learn" id="learn">
+    <h2 class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 9.2L12 4.6l9.2 4.6-9.2 4.6-9.2-4.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 11.4v4.3c0 1.6 2.5 2.9 5.6 2.9s5.6-1.3 5.6-2.9v-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>تعلّم اكتشاف الاحتيال</span>
+    </h2>
+    <p class="section-sub">أمثلة تعليمية مُختلَقة للتدريب فقط، وليست بلاغات أو رسائل حقيقية.</p>
+
+    <div class="quiz" id="quiz">
+      <p class="quiz-progress" id="quiz-progress">سؤال 1 / 5 — هل هذه الرسالة مشبوهة؟</p>
+      <blockquote class="quiz-quote" id="quiz-quote"></blockquote>
+      <div class="quiz-actions" id="quiz-actions">
+        <button class="btn btn-secondary btn-quiz" type="button" data-answer="scam">مشبوهة</button>
+        <button class="btn btn-secondary btn-quiz" type="button" data-answer="safe">تبدو سليمة</button>
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="history">
+    <h2 class="section-title">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 12a8.6 8.6 0 1 0 2.7-6.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 4.6v4.6h4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.4V12l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>سجل التحليلات</span>
+    </h2>
+    <label class="switch-row switch-row-plain" for="history-toggle">
+      <span class="switch-text">حفظ إحصائيات التحليل على هذا الجهاز فقط معطّلًا افتراضيًا. لا تُحفظ نصوص الرسائل أو كلمات المرور أو الرموز مطلقًا؛ فقط التاريخ ومستوى الخطورة والعلامات.</span>
+      <span class="switch">
+        <input type="checkbox" id="history-toggle">
+        <span class="switch-track" aria-hidden="true"></span>
+      </span>
+    </label>
+    <div class="history-body" id="history-body" hidden></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="brand brand-footer">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.6l7.4 2.9v6.2c0 4.5-3 8-7.4 9.7C7.6 19.7 4.6 16.2 4.6 11.7V5.5L12 2.6z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8.6 11.8l2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">أمان <span class="brand-ai">AI</span></span>
+    </div>
+    <p class="footer-copy">© 2026 أمان AI. أمانك الرقمي يبدأ بالوعي.</p>
+  </div>
+  <div class="footer-bottom">
+    <nav class="footer-links" aria-label="روابط الفوتر">
+      <button class="footer-link" type="button" data-goto="priv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="10.4" width="14.8" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>الخصوصية</span>
+      </button>
+      <button class="footer-link" type="button" data-about>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.8v5.1M12 7.9v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>عن أمان</span>
+      </button>
+    </nav>
+    <p class="footer-credit"><span dir="ltr" lang="en">Created by Anas Mostafa</span></p>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="الرجوع لأعلى" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6.4 11.4L12 5.8l5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<dialog class="about-dialog" id="about-dialog">
+  <h2>عن أمان</h2>
+  <p>أمان AI أداة توعية عربية تساعدك تفحص الرسائل والروابط المشبوهة قبل ما تتصرف فيها.</p>
+  <p>الفحص السريع يعمل بقواعد محلية داخل متصفحك دون إنترنت. التحليل بالذكاء الاصطناعي اختياري ويحتاج مفتاح API خاصًا بك. الفحص إرشادي ولا يغني عن التحقق من المصدر الرسمي.</p>
+  <p class="about-credit"><span dir="ltr" lang="en">Created by Anas Mostafa</span></p>
+  <form method="dialog"><button class="btn btn-secondary btn-sm">إغلاق</button></form>
+</dialog>
+
+<script src="assets/rules.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
