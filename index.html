@@ -165,7 +165,7 @@
             <span>إعداد التحليل بالذكاء الاصطناعي (اختياري)</span>
           </summary>
           <div class="settings-body">
-            <p class="settings-note">هذا الموقع ثابت بدون خادم، لذلك لا يحتوي على مفتاح جاهز ولا يمكنه تحليل رسائلك بالذكاء الاصطناعي من تلقاء نفسه. أضف مفتاحك هنا لتشغيل التحليل الحقيقي عبر مزوّد تختاره.</p>
+            <p class="settings-note">التحليل بالذكاء الاصطناعي بيشتغل افتراضيًا من خلال سيرفر الموقع، ومحتاجش أي مفتاح من عندك. الحقول دي اختيارية لو حبيت تستخدم مزوّدك ومفتاحك الخاص بدلًا منه.</p>
             <label class="field-label" for="ai-endpoint">عنوان الـ API (OpenAI-compatible)</label>
             <input class="field-input" id="ai-endpoint" type="url" dir="ltr" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off">
             <label class="field-label" for="ai-model">اسم الموديل</label>
@@ -176,7 +176,7 @@
               <button class="btn btn-primary btn-sm" id="ai-save" type="button">حفظ الإعدادات</button>
               <button class="btn btn-ghost btn-sm" id="ai-forget" type="button">حذف المفتاح</button>
             </div>
-            <p class="settings-warn">المفتاح يُحفظ في ذاكرة هذا المتصفح فقط (localStorage) ويُرسل إلى العنوان الذي تكتبه أعلاه. لو هتنشر الموقع للناس، استخدم خادمًا وسيطًا (proxy) يحتفظ بالمفتاح بدلًا من المتصفح.</p>
+            <p class="settings-warn">لو أضفت مفتاحك الخاص، بيتحفظ في ذاكرة هذا المتصفح فقط (localStorage) ويتبعت للعنوان المكتوب فوق. السيرفر الافتراضي بيحتفظ بمفتاحه على الخادم، فمفيش مفتاح بيتحمّل في الصفحة.</p>
             <p class="settings-status" id="ai-status" role="status"></p>
           </div>
         </details>

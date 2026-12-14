@@ -8,6 +8,11 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   var LS_AI = "aman.ai.config.v1";
+  var AI_DEFAULT = {
+    endpoint: "https://aman-ai-eg.netlify.app/.netlify/functions/analyze",
+    model: "llama-3.3-70b-versatile",
+    key: ""
+  };
   var LS_HISTORY = "aman.history.v1";
 
   /* ---------------- tabs ---------------- */
@@ -355,7 +360,16 @@
   /* ---------------- AI config ---------------- */
 
   function getAIConfig() {
-    try { return JSON.parse(localStorage.getItem(LS_AI) || "null"); } catch (e) { return null; }
+    var stored = null;
+    try { stored = JSON.parse(localStorage.getItem(LS_AI) || "null"); } catch (e) { stored = null; }
+    if (!stored || typeof stored !== "object") {
+      return { endpoint: AI_DEFAULT.endpoint, model: AI_DEFAULT.model, key: "" };
+    }
+    return {
+      endpoint: String(stored.endpoint || "").trim() || AI_DEFAULT.endpoint,
+      model: String(stored.model || "").trim() || AI_DEFAULT.model,
+      key: String(stored.key || "").trim()
+    };
   }
 
   var aiEndpoint = $("#ai-endpoint"), aiModel = $("#ai-model"), aiKey = $("#ai-key"), aiStatus = $("#ai-status");
@@ -375,9 +389,9 @@
       model: (aiModel.value || "").trim(),
       key: (aiKey.value || "").trim()
     };
-    if (!cfg.key || !cfg.model) {
+    if (!cfg.model) {
       aiStatus.style.color = "#f88b7c";
-      aiStatus.textContent = "لازم تدخل الموديل ومفتاح API قبل الحفظ.";
+      aiStatus.textContent = "لازم تدخل اسم الموديل قبل الحفظ.";
       return;
     }
     try {
@@ -423,7 +437,7 @@
     clearResults(host);
     var box = el("div", "notice");
     box.appendChild(el("h4", null, "التحليل بالذكاء الاصطناعي غير مُهيّأ على هذا الموقع"));
-    box.appendChild(el("p", null, "الموقع ثابت بدون خادم، فمفيش مفتاح API مدمج فيه، ومش هبعت رسالتك لأي مزوّد من غير مفتاحك أنت. أضف مفتاحك من تبويب «خصوصيتك أولًا» لتشغيل التحليل الحقيقي، أو استخدم الفحص السريع بالقواعد المحلية اللي بيعمل دلوقتي بدون إنترنت."));
+    box.appendChild(el("p", null, "التحليل بالذكاء الاصطناعي بيشتغل من خلال سيرفر الموقع، ومش محتاج مفتاح من عندك. لو السيرفر مش متاح دلوقتي، استخدم الفحص السريع بالقواعد المحلية اللي بيعمل بدون إنترنت، أو أضف مفتاحك الخاص من تبويب «خصوصيتك أولًا»."));
     var btn = el("button", "btn btn-secondary btn-sm", "افتح الإعدادات");
     btn.type = "button";
     btn.addEventListener("click", function () {
@@ -560,9 +574,9 @@
 
   function runAI(host, text, kind, deep, button) {
     var cfg = getAIConfig();
-    if (!cfg || !cfg.key || !cfg.model) { showAiNotice(host); return; }
+    if (!cfg || !cfg.model) { showAiNotice(host); return; }
 
-    var endpoint = cfg.endpoint || "https://api.openai.com/v1/chat/completions";
+    var endpoint = cfg.endpoint || AI_DEFAULT.endpoint;
     var label = button.querySelector("span");
     var original = label.textContent;
     button.disabled = true;
@@ -584,9 +598,12 @@
       ]
     };
 
+    var headers = { "Content-Type": "application/json" };
+    if (cfg.key) headers["Authorization"] = "Bearer " + cfg.key;
+
     fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.key },
+      headers: headers,
       body: JSON.stringify(payload)
     }).then(function (resp) {
       return resp.text().then(function (body) { return { ok: resp.ok, status: resp.status, body: body }; });
@@ -605,7 +622,7 @@
       clearResults(host);
       var box = el("div", "error-box");
       box.appendChild(el("div", null, "تعذّر إكمال التحليل: " + (err && err.message ? err.message : "خطأ غير معروف")));
-      box.appendChild(el("div", null, "اتأكد من صحة المفتاح واسم الموديل وعنوان الـ API. لو المزوّد رافض الطلب من المتصفح (CORS)، استخدم خادمًا وسيطًا أو جرّب الفحص السريع بالقواعد المحلية."));
+      box.appendChild(el("div", null, "لو التحليل شغال من سيرفر الموقع، جرّب تاني بعد شوية أو استخدم الفحص السريع بالقواعد المحلية. ولو بتستخدم مزوّدك الخاص، اتأكد من صحة المفتاح واسم الموديل وعنوان الـ API."));
       host.appendChild(box);
     }).then(function () {
       button.disabled = false;
