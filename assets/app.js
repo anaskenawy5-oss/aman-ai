@@ -385,7 +385,7 @@
 
   $("#ai-save").addEventListener("click", function () {
     var cfg = {
-      endpoint: (aiEndpoint.value || "").trim() || "https://api.openai.com/v1/chat/completions",
+      endpoint: (aiEndpoint.value || "").trim() || AI_DEFAULT.endpoint,
       model: (aiModel.value || "").trim(),
       key: (aiKey.value || "").trim()
     };
@@ -572,22 +572,136 @@
     return out.join("\n");
   }
 
+  var AI_TIMEOUT_MS = 30000;
+  var APP_BUILD = "2026-12-15b";
+
+  function aiHost(endpoint) {
+    try { return new URL(endpoint).host; } catch (e) { return String(endpoint || ""); }
+  }
+
+  function aiServerMessage(body) {
+    var msg = body;
+    try {
+      var j = JSON.parse(body);
+      msg = (j.error && (j.error.message || j.error.code)) || j.message || body;
+    } catch (e) { /* keep raw */ }
+    return String(msg || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 200);
+  }
+
+  function aiErrorInfo(status) {
+    if (status === 429) return {
+      title: "الخدمة مشغولة دلوقتي",
+      body: "عدد الطلبات على الموديل اتعدّى الحد المسموح مؤقتًا. استنى دقيقة وجرّب تاني."
+    };
+    if (status === 401 || status === 403) return {
+      title: "السيرفر رفض الطلب",
+      body: "لو بتستخدم مزوّدك الخاص، اتأكد من المفتاح واسم الموديل. ولو بتستخدم سيرفر الموقع، اضغط «حذف المفتاح» في تبويب «خصوصيتك أولًا» وجرّب تاني."
+    };
+    if (status === 400) return {
+      title: "الموديل مش قادر يطلّع تحليل للرسالة دي",
+      body: "جرّب تقصّر النص شوية أو تشيل الرموز الغريبة، وبعدين جرّب تاني. ولو الرسالة قصيرة، جرّب تاني بعد شوية."
+    };
+    if (status === 404) return {
+      title: "مسار التحليل مش موجود",
+      body: "عنوان السيرفر اللي الصفحة بتبعت له مش شغال. لو كنت غيّرت الإعدادات، ارجّعها من تبويب «خصوصيتك أولًا»."
+    };
+    if (status === 413) return {
+      title: "الرسالة أطول من المسموح",
+      body: "قصّر النص شوية وجرّب تاني."
+    };
+    if (status >= 500) return {
+      title: "السيرفر مش راضي يرد",
+      body: "غالبًا ضغط أو مشكلة مؤقتة عند مزوّد الخدمة. جرّب تاني بعد شوية."
+    };
+    return {
+      title: "تعذّر إكمال التحليل",
+      body: "حصل خطأ غير متوقع وقت التحليل. جرّب تاني، ولو المشكلة مستمرة استخدم الفحص السريع بالقواعد المحلية."
+    };
+  }
+
+  function scrollToResults(host) {
+    try {
+      var r = host.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight - 140) {
+        host.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function showAiError(host, info, detail, retry) {
+    clearResults(host);
+    var box = el("div", "error-box");
+    var head = el("div", null, info.title);
+    head.style.fontWeight = "600";
+    head.style.marginBottom = "6px";
+    box.appendChild(head);
+    box.appendChild(para(info.body));
+    if (detail) {
+      var d = el("div", null, detail);
+      d.style.fontSize = "0.78rem";
+      d.style.opacity = "0.75";
+      d.style.marginTop = "6px";
+      d.style.wordBreak = "break-word";
+      box.appendChild(d);
+    }
+    var btn = el("button", "btn btn-secondary btn-sm", "جرّب تاني");
+    btn.type = "button";
+    btn.addEventListener("click", retry);
+    box.appendChild(btn);
+    host.appendChild(box);
+    scrollToResults(host);
+  }
+
   function runAI(host, text, kind, deep, button) {
     var cfg = getAIConfig();
     if (!cfg || !cfg.model) { showAiNotice(host); return; }
 
     var endpoint = cfg.endpoint || AI_DEFAULT.endpoint;
+    var custom = !!cfg.key || endpoint !== AI_DEFAULT.endpoint;
     var label = button.querySelector("span");
     var original = label.textContent;
     button.disabled = true;
     label.textContent = "جارٍ التحليل...";
     clearResults(host);
+
     var loading = el("div", "notice");
     var sp = el("span", "spinner");
     sp.style.marginInlineEnd = "8px";
     loading.appendChild(sp);
-    loading.appendChild(document.createTextNode("ببعت النص للمزوّد اللي انت اخترته. مفيش حفظ للنص بعد ما التحليل يخلص."));
+    var statusLine = el("span", null, custom ? "بيفكر… 0 ثانية" : "بيفكر… 0 ثانية");
+    loading.appendChild(statusLine);
+    var sub = el("p", null, custom
+      ? "ببعت النص للمزوّد اللي انت اخترته. مفيش حفظ للنص بعد ما التحليل يخلص."
+      : "ببعت النص لسيرفر الموقع. مفيش حفظ للنص بعد ما التحليل يخلص.");
+    sub.style.margin = "8px 0 0";
+    sub.style.opacity = "0.8";
+    loading.appendChild(sub);
     host.appendChild(loading);
+    scrollToResults(host);
+
+    var started = Date.now();
+    var ticker = setInterval(function () {
+      statusLine.textContent = "بيفكر… " + Math.round((Date.now() - started) / 1000) + " ثانية";
+    }, 1000);
+
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    var timedOut = false;
+    var timer = null;
+    if (ctrl) {
+      timer = setTimeout(function () { timedOut = true; ctrl.abort(); }, AI_TIMEOUT_MS);
+    }
+
+    function finish() {
+      clearInterval(ticker);
+      if (timer) clearTimeout(timer);
+      button.disabled = false;
+      label.textContent = original;
+    }
 
     var payload = {
       model: cfg.model,
@@ -601,33 +715,56 @@
     var headers = { "Content-Type": "application/json" };
     if (cfg.key) headers["Authorization"] = "Bearer " + cfg.key;
 
-    fetch(endpoint, {
-      method: "POST",
-      headers: headers,
-      body: JSON.stringify(payload)
-    }).then(function (resp) {
-      return resp.text().then(function (body) { return { ok: resp.ok, status: resp.status, body: body }; });
+    var opts = { method: "POST", headers: headers, body: JSON.stringify(payload) };
+    if (ctrl) opts.signal = ctrl.signal;
+
+    var retry = function () { runAI(host, text, kind, deep, button); };
+
+    function fail(info, raw) {
+      var parts = [];
+      if (custom) parts.push("المزوّد: " + aiHost(endpoint));
+      if (raw) parts.push(raw);
+      parts.push("نسخة الصفحة " + APP_BUILD);
+      showAiError(host, info, parts.join(" · "), retry);
+    }
+
+    fetch(endpoint, opts).then(function (resp) {
+      return resp.text().then(function (body) {
+        return { ok: resp.ok, status: resp.status, body: body };
+      });
     }).then(function (r) {
       if (!r.ok) {
-        var msg = r.body;
-        try { var j = JSON.parse(r.body); msg = (j.error && (j.error.message || j.error.code)) || r.body; } catch (e) { /* keep raw */ }
-        throw new Error("رمز الحالة " + r.status + " — " + String(msg).slice(0, 400));
+        var info = aiErrorInfo(r.status);
+        fail(info, "كود " + r.status + " · " + aiServerMessage(r.body));
+        return;
       }
-      var j = JSON.parse(r.body);
+      var j = null;
+      try { j = JSON.parse(r.body); } catch (e) { j = null; }
+      if (!j) {
+        fail({ title: "رد غير مفهوم من السيرفر", body: "السيرفر رد بحاجة مش تحليل. جرّب تاني بعد شوية." }, aiServerMessage(r.body));
+        return;
+      }
       var content = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
       if (!content && j.choices && j.choices[0] && j.choices[0].text) content = j.choices[0].text;
-      if (!content) throw new Error("الرد وصل بدون محتوى تحليل.");
+      if (!content) {
+        fail({ title: "الرد وصل بدون تحليل", body: "الموديل رد من غير نتيجة. جرّب تاني." }, "");
+        return;
+      }
       renderAiResult(host, parseJsonLoose(content), cfg, kind, content);
+      scrollToResults(host);
     }).catch(function (err) {
-      clearResults(host);
-      var box = el("div", "error-box");
-      box.appendChild(el("div", null, "تعذّر إكمال التحليل: " + (err && err.message ? err.message : "خطأ غير معروف")));
-      box.appendChild(el("div", null, "لو التحليل شغال من سيرفر الموقع، جرّب تاني بعد شوية أو استخدم الفحص السريع بالقواعد المحلية. ولو بتستخدم مزوّدك الخاص، اتأكد من صحة المفتاح واسم الموديل وعنوان الـ API."));
-      host.appendChild(box);
-    }).then(function () {
-      button.disabled = false;
-      label.textContent = original;
-    });
+      if (timedOut || (err && err.name === "AbortError")) {
+        fail({
+          title: "التحليل خد وقت أطول من المتوقع",
+          body: "وقفنا الطلب بعد " + Math.round(AI_TIMEOUT_MS / 1000) + " ثانية من غير نتيجة. جرّب تاني، ولو الرسالة طويلة قصّرها شوية، أو استخدم الفحص السريع بالقواعد المحلية اللي بيشتغل من غير إنترنت."
+        }, "انتهت المهلة");
+        return;
+      }
+      fail({
+        title: "مش قادر أوصل للسيرفر",
+        body: "اتأكد من اتصال الإنترنت وجرّب تاني. ولو المشكلة مستمرة، الفحص السريع بالقواعد المحلية شغال من غير إنترنت."
+      }, (err && err.message ? String(err.message).slice(0, 120) : ""));
+    }).then(finish);
   }
 
   /* ---------------- wiring buttons ---------------- */
