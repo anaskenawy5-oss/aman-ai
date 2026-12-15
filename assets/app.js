@@ -537,14 +537,14 @@
     if (data.verdict) card.appendChild(section("النتيجة النهائية", para(data.verdict)));
 
     card.appendChild(actionsBar(host, function () { return aiText(data, cfg); }));
-    card.appendChild(el("p", "result-foot", "تحليل بالذكاء الاصطناعي (" + (cfg.model || "غير محدد") + ") وقد يخطئ؛ تحقّق دائمًا من المصدر الرسمي. لا يُحفظ النص أو النتيجة."));
+    card.appendChild(el("p", "result-foot", "تحليل بالذكاء الاصطناعي (" + modelShown(cfg) + ") وقد يخطئ؛ تحقّق دائمًا من المصدر الرسمي. لا يُحفظ النص أو النتيجة."));
     host.appendChild(card);
 
     if (kind === "msg" || kind === "link") recordHistory(kind, level);
   }
 
   function aiText(data, cfg) {
-    var out = ["أمان AI — تحليل بالذكاء الاصطناعي", "الموديل: " + (cfg.model || ""), ""];
+    var out = ["أمان AI — تحليل بالذكاء الاصطناعي", "الموديل: " + modelShown(cfg), ""];
     var order = [
       ["risk_level", "مستوى الخطورة"], ["confidence", "الثقة"], ["classification", "التصنيف"],
       ["summary", "ملخص الرسالة"], ["sender_goal", "الهدف المحتمل للمرسل"], ["claimed_entity", "الجهة التي تدّعي تمثيلها"]
@@ -573,7 +573,14 @@
   }
 
   var AI_TIMEOUT_MS = 30000;
-  var APP_BUILD = "2026-12-15b";
+  var APP_BUILD = "2026-12-15c";
+
+  function modelShown(cfg) {
+    if (cfg && (cfg.key || (cfg.endpoint && cfg.endpoint !== AI_DEFAULT.endpoint))) {
+      return cfg.model || "غير محدد";
+    }
+    return "موديل سيرفر الموقع";
+  }
 
   function aiHost(endpoint) {
     try { return new URL(endpoint).host; } catch (e) { return String(endpoint || ""); }
