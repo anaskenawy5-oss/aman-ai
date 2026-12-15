@@ -573,7 +573,7 @@
   }
 
   var AI_TIMEOUT_MS = 30000;
-  var APP_BUILD = "2026-12-15d";
+  var APP_BUILD = "2026-12-15e";
 
   function modelShown(cfg) {
     if (cfg && (cfg.key || (cfg.endpoint && cfg.endpoint !== AI_DEFAULT.endpoint))) {
@@ -599,14 +599,21 @@
       .slice(0, 200);
   }
 
+  function arCount(n, one, two, few) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + " " + few;
+    return n + " " + one;
+  }
+
   function dailyLimitInfo(seconds) {
     var body;
     if (seconds && seconds > 0) {
       var h = Math.floor(seconds / 3600);
       var m = Math.round((seconds % 3600) / 60);
       var when = h > 0
-        ? (h + " ساعة" + (m > 0 ? " و" + m + " دقيقة" : ""))
-        : (m + " دقيقة");
+        ? (arCount(h, "ساعة", "ساعتين", "ساعات") + (m > 0 ? " و" + arCount(m, "دقيقة", "دقيقتين", "دقايق") : ""))
+        : arCount(m, "دقيقة", "دقيقتين", "دقايق");
       body = "الحد اليومي للتحليل بالذكاء الاصطناعي خلص عند المزوّد، وبيتجدد تلقائيًا بعد حوالي " + when + ". مفيش حاجة تعملها غير إنك تستنى التجديد. وفي الوقت ده الفحص السريع بالقواعد المحلية شغال من غير إنترنت وبيطلع نتيجة فورًا.";
     } else {
       body = "الحد اليومي للتحليل بالذكاء الاصطناعي خلص عند المزوّد، وبيتجدد تلقائيًا خلال ساعات. مفيش حاجة تعملها غير إنك تستنى التجديد. وفي الوقت ده الفحص السريع بالقواعد المحلية شغال من غير إنترنت وبيطلع نتيجة فورًا.";
