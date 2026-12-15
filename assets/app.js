@@ -573,7 +573,7 @@
   }
 
   var AI_TIMEOUT_MS = 30000;
-  var APP_BUILD = "2026-12-15c";
+  var APP_BUILD = "2026-12-15d";
 
   function modelShown(cfg) {
     if (cfg && (cfg.key || (cfg.endpoint && cfg.endpoint !== AI_DEFAULT.endpoint))) {
@@ -597,6 +597,21 @@
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 200);
+  }
+
+  function dailyLimitInfo(seconds) {
+    var body;
+    if (seconds && seconds > 0) {
+      var h = Math.floor(seconds / 3600);
+      var m = Math.round((seconds % 3600) / 60);
+      var when = h > 0
+        ? (h + " ساعة" + (m > 0 ? " و" + m + " دقيقة" : ""))
+        : (m + " دقيقة");
+      body = "الحد اليومي للتحليل بالذكاء الاصطناعي خلص عند المزوّد، وبيتجدد تلقائيًا بعد حوالي " + when + ". مفيش حاجة تعملها غير إنك تستنى التجديد. وفي الوقت ده الفحص السريع بالقواعد المحلية شغال من غير إنترنت وبيطلع نتيجة فورًا.";
+    } else {
+      body = "الحد اليومي للتحليل بالذكاء الاصطناعي خلص عند المزوّد، وبيتجدد تلقائيًا خلال ساعات. مفيش حاجة تعملها غير إنك تستنى التجديد. وفي الوقت ده الفحص السريع بالقواعد المحلية شغال من غير إنترنت وبيطلع نتيجة فورًا.";
+    }
+    return { title: "الحد اليومي للتحليل خلص", body: body, local: true };
   }
 
   function aiErrorInfo(status) {
@@ -655,7 +670,17 @@
       d.style.wordBreak = "break-word";
       box.appendChild(d);
     }
-    var btn = el("button", "btn btn-secondary btn-sm", "جرّب تاني");
+    if (info.local) {
+      var localBtn = el("button", "btn btn-secondary btn-sm", "افحص بالقواعد المحلية");
+      localBtn.type = "button";
+      localBtn.style.marginInlineEnd = "8px";
+      localBtn.addEventListener("click", function () {
+        var target = document.querySelector(host === linkResults ? "#link-local" : "#msg-local");
+        if (target) target.click();
+      });
+      box.appendChild(localBtn);
+    }
+    var btn = el("button", "btn btn-secondary btn-sm", info.local ? "جرّب تاني بعد التجديد" : "جرّب تاني");
     btn.type = "button";
     btn.addEventListener("click", retry);
     box.appendChild(btn);
@@ -742,6 +767,12 @@
     }).then(function (r) {
       if (!r.ok) {
         var info = aiErrorInfo(r.status);
+        var errBody = null;
+        try { errBody = JSON.parse(r.body); } catch (e) { errBody = null; }
+        var errCode = errBody && errBody.error && errBody.error.code;
+        if (errCode === "daily_limit") {
+          info = dailyLimitInfo(errBody.error.retry_after_seconds);
+        }
         fail(info, "كود " + r.status + " · " + aiServerMessage(r.body));
         return;
       }
